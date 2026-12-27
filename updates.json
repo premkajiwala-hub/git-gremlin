@@ -1,6 +1,18 @@
 {
   "releases": [
     {
+      "version": "0.4.1",
+      "date": "2026-12-27",
+      "title": "Keep all pets at the bottom",
+      "pets": [],
+      "features": [
+        "Keep all pets along the bottom at once: General → Where pets live"
+      ],
+      "fixes": [
+        "Pets along the bottom no longer jump onto windows"
+      ]
+    },
+    {
       "version": "0.4.0",
       "date": "2026-11-24",
       "title": "Pelican",

@@ -10,7 +10,7 @@
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white" alt="Windows 10 | 11" />
   <img src="https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white" alt="Electron 45" />
   <img src="https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/version-0.4.0-121315" alt="Version 0.4.0" />
+  <img src="https://img.shields.io/badge/version-0.4.1-121315" alt="Version 0.4.1" />
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license" />
 </p>
 
@@ -42,6 +42,11 @@ The next GitGremlin update is in the works:
 - **Pets that work in the background:** keep a pet on duty without it showing on your screen. It keeps watching and still warns you when something needs you.
 
 ## What's new
+
+### 0.4.1
+
+- **Keep all pets at the bottom, at once:** open **General → Where pets live** and set **Where they wander** to **Along the bottom** (or back to **Anywhere**) for every pet together. Each pet's page can still change its own.
+- **They really stay there:** pets along the bottom no longer jump onto your windows, and a pet you switch drops down to the floor.
 
 ### 0.4
 
