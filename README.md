@@ -105,7 +105,7 @@ More pets are on the way.
 - **Lives on your desktop.** Pets sit just above the wallpaper, so your app windows cover them. Or choose **General → Where pets live → On top of apps** to keep them above everything.
 - **One GitHub sign-in.** Sign in once in General; Catbot and Rex share it. It's read-only, approved on github.com, and stored encrypted on your PC.
 - **Hover to read their minds.** Hover over a pet and its message box shows its status report. It closes as soon as you move away. Right-click a pet for its menu: review what it found, run its job now, or open GitGremlin.
-- **Roams freely.** Pets walk, run, crawl and hop anywhere on the screen. They sit, get curious, walk between monitors and jump onto the window you're working in. Or keep a pet along the bottom of the screen: right-click it and tick **Stay along the bottom**.
+- **Roams freely.** Pets walk, run, crawl and hop anywhere on the screen. They sit, get curious, walk between monitors and jump onto the window you're working in. Or keep them along the bottom of the screen, off your windows: all at once under **General → Where pets live → Where they wander**, or one pet at a time by right-clicking it and ticking **Stay along the bottom**.
 - **Plays with you.** Pets can follow your cursor, and you can pick them up, drag them and toss them.
 - **Crisp pixel art.** Everything is drawn in whole device pixels, so it stays sharp at any Windows scaling.
 - **A real Windows app.** Open it from the Start menu or search, pin it, and start it with Windows.
@@ -290,7 +290,7 @@ Click the tray icon to open it. The sidebar lists every pet with a status dot:
 | Page | What's there |
 |---|---|
 | **A pet's page** | An **On desktop** switch, the pet's own job settings (see its guide), and **Look and movement** |
-| **General** | **Updates** (what's new, and one-click updates), **GitHub account** (one sign-in for Catbot and Rex), **Where pets live** (on the desktop, or on top of apps), **Start with Windows**, **Hide all pets** for an hour, **Theme** (Auto, Light or Dark) and the app version |
+| **General** | **Updates** (what's new, and one-click updates), **GitHub account** (one sign-in for Catbot and Rex), **Where pets live** (on the desktop, or on top of apps), **Where they wander** (every pet at once: anywhere, or along the bottom), **Start with Windows**, **Hide all pets** for an hour, **Theme** (Auto, Light or Dark) and the app version |
 
 **Look and movement** is the same for every pet:
 
@@ -299,7 +299,7 @@ Click the tray icon to open it. The sidebar lists every pet with a status dot:
 | **Name** | Shown in its message box and the tray |
 | **Size** | 48–112 px tall, snapped to crisp whole pixels |
 | **Walking speed** | Running is about 2.4× and crawling 0.45× this |
-| **Where it wanders** | Anywhere on the screen, or only along the bottom (also on its right-click menu: **Stay along the bottom**) |
+| **Where it wanders** | Anywhere on the screen, or only along the bottom, where it doesn't jump onto windows (also on its right-click menu: **Stay along the bottom**; for every pet at once, use **General**) |
 | **Follow my cursor** | Walks after the cursor while you move it over the desktop |
 
 ### The tray icon

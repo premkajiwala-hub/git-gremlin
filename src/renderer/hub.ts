@@ -1429,6 +1429,10 @@ function renderGeneral(): void {
   $('generalStats').replaceChildren(...[plural(PET_IDS.length, 'pet'), view.hidden ? 'hidden for now' : `${on} awake`, 'lives in your tray'].map((t) => el('span', '', t)))
   $('lineupBubble').textContent = view.hidden ? 'WE ARE HIDING. BACK SOON.' : on === PET_IDS.length ? `ALL ${on} OF US ARE AWAKE.` : `${on} OF ${PET_IDS.length} OF US ARE AWAKE.`
   setRadio(document.querySelector('[aria-label="Where pets live"]')!, 'data-layer', draft.onTopOfApps ? 'top' : 'desktop')
+  // One choice for every pet; neither is picked while pets differ (each pet's page can change its own).
+  const moves = new Set(PET_IDS.map((id) => draft.pets[id].movement))
+  setSeg(document.querySelector('[aria-label="Where all pets wander"]')!, 'data-move-all', moves.size === 1 ? [...moves][0] : '')
+  $('moveAllHint').textContent = moves.size === 1 ? 'all pets' : 'mixed'
   setSwitch($('startWithWindows'), sww)
   setSeg(document.querySelector('[aria-label="Theme"]')!, 'data-theme', draft.theme)
   $('hidePets').textContent = view.hidden ? 'Show pets' : 'Hide for 1 h'
@@ -1440,6 +1444,13 @@ function wireGeneral(): void {
   for (const b of document.querySelectorAll<HTMLElement>('[data-layer]')) {
     b.addEventListener('click', () => {
       draft.onTopOfApps = b.dataset.layer === 'top'
+      renderGeneral()
+      saveSoon(0)
+    })
+  }
+  for (const b of document.querySelectorAll<HTMLElement>('[data-move-all]')) {
+    b.addEventListener('click', () => {
+      for (const id of PET_IDS) draft.pets[id].movement = b.dataset.moveAll === 'ground' ? 'ground' : 'roam'
       renderGeneral()
       saveSoon(0)
     })

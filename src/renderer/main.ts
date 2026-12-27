@@ -198,7 +198,7 @@ class PetHost {
     this.brain.settings = cfg
     this.view.setPetSize(cfg.petSize)
     this.brain.size = this.view.displaySize
-    if (this.mode === 'owner' && movementChanged) this.brain.restore(this.brain.snapshot())
+    if (this.mode === 'owner' && movementChanged) this.brain.movementChanged()
     this.lastKey = ''
   }
   displaysChanged(): void {

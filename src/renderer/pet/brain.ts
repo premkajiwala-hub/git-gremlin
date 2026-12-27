@@ -300,6 +300,19 @@ export class PetBrain {
     this.clampToArea()
   }
 
+  /** "Where it wanders" changed: a pet told to keep to the bottom drops down there. */
+  movementChanged(): void {
+    if (this.roam || this.activity === 'dragged') return
+    this.leaveWindow()
+    const feet = this.y - this.z
+    this.y = this.world.groundY
+    this.z = Math.max(0, this.y - feet)
+    this.vx = this.vy = this.vz = 0
+    this.jump = null
+    this.crossing = this.thenHop = this.walkingOff = this.afterTap = false
+    this.set('air', 0)
+  }
+
   // --- events from the outside world ---------------------------------------------------
   feed(ev: FeedEvent): void {
     if (this.activity === 'dragged' || this.activity === 'air' || this.activity === 'prejump' || this.activity === 'hop')
@@ -694,10 +707,10 @@ export class PetBrain {
     this.set('hop', 0)
   }
 
-  /** The focused window's top edge on this monitor, if the pet can stand on it. */
+  /** The focused window's top edge on this monitor, if the pet can stand on it (never for pets that keep to the bottom). */
   private usableLedge(): WindowLedge | null {
     const l = this.ledge
-    if (!l) return null
+    if (!l || !this.roam) return null
     const wa = this.world.workArea
     const x0 = Math.max(l.x, wa.x)
     const x1 = Math.min(l.x + l.width, wa.x + wa.width)
