@@ -16,7 +16,7 @@ export const TOPMOST_REASSERT_MS = 1500
 /** How often desktop-mode overlays are tucked back just above the desktop. */
 export const DESKTOP_REASSERT_MS = 600
 /** How often the GitHub contribution chart is re-read. */
-export const GITHUB_POLL_MS = 3 * 60_000
+export const GITHUB_POLL_MS = 60_000
 /**
  * Client ID of GitGremlin's GitHub OAuth App (device flow enabled). Client IDs
  * are public identifiers, not secrets. Override with GITGREMLIN_GITHUB_CLIENT_ID.

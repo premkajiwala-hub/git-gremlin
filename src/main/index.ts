@@ -116,7 +116,10 @@ function start(): void {
     changed: () => pushStatus(),
     feed: (text) => feed('syncy', { text }),
     say: (text) => overlays.sendToPet('syncy', IPC.say, text),
-    pushed: (paths) => void rex.pushed(paths)
+    pushed: (paths) => {
+      github.pushed()
+      void rex.pushed(paths)
+    }
   })
   mole = new MoleService(store, {
     changed: () => pushStatus(),
@@ -182,6 +185,8 @@ function start(): void {
   // Catch up as soon as the PC wakes or unlocks.
   powerMonitor.on('unlock-screen', () => void github.refresh())
   powerMonitor.on('resume', () => void github.refresh())
+  // And when you look at the panel.
+  app.on('browser-window-focus', () => github.refreshIfOlder(15_000))
 
   // Re-evaluate every minute (the new day starts at midnight).
   setInterval(pushStatus, 60_000)

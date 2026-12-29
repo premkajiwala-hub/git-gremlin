@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs'
 import { net, safeStorage } from 'electron'
 import { GITHUB_POLL_MS } from '../shared/constants'
 import type { ContributionDay, ContributionLevel, GitHubSource } from '../shared/types'
+import { mergeDays, profileDays } from './contributions'
 import type { Store } from './store'
 
 export interface GitHubData {
@@ -39,13 +40,14 @@ const EMPTY: Omit<GitHubData, 'error'> = { login: null, name: null, avatarUrl: n
 
 /**
  * Reads the linked GitHub account's contribution calendar (the green squares
- * on its profile) a few times an hour. An account is only linked after the
+ * on its profile) every minute, and soon after a push. An account is only linked after the
  * user authenticates with GitHub: either "Sign in with GitHub" (OAuth device
  * flow, token stored encrypted) or explicitly choosing their GitHub CLI login.
  */
 export class GitHubWatcher {
   data: GitHubData
   private timer: NodeJS.Timeout | null = null
+  private afterPush: NodeJS.Timeout[] = []
   private busy = false
 
   constructor(
@@ -63,6 +65,18 @@ export class GitHubWatcher {
 
   stop(): void {
     if (this.timer) clearInterval(this.timer)
+    this.afterPush.forEach(clearTimeout)
+  }
+
+  /** Something was just pushed: look again shortly (GitHub takes a moment to count it). */
+  pushed(): void {
+    this.afterPush.forEach(clearTimeout)
+    this.afterPush = [10_000, 30_000].map((ms) => setTimeout(() => void this.refresh(), ms))
+  }
+
+  /** Refresh unless the chart was read within the last `ms`. */
+  refreshIfOlder(ms: number): void {
+    if (Date.now() - this.data.fetchedAt > ms) void this.refresh()
   }
 
   get source(): GitHubSource {
@@ -174,7 +188,13 @@ export class GitHubWatcher {
   private async fetchViewer(token: string, source: GitHubSource): Promise<GitHubData> {
     const res = await net.fetch('https://api.github.com/graphql', {
       method: 'POST',
-      headers: { Authorization: `bearer ${token}`, 'Content-Type': 'application/json', 'User-Agent': 'GitGremlin-desktop-pet' },
+      headers: {
+        Authorization: `bearer ${token}`,
+        'Content-Type': 'application/json',
+        'User-Agent': 'GitGremlin-desktop-pet',
+        // So the calendar's days, and its "today", are this PC's.
+        'Time-Zone': Intl.DateTimeFormat().resolvedOptions().timeZone
+      },
       body: JSON.stringify({ query: VIEWER_QUERY })
     })
     if (res.status === 401) {
@@ -199,7 +219,24 @@ export class GitHubWatcher {
     const days = v.contributionsCollection.contributionCalendar.weeks.flatMap((w) =>
       w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount, level: LEVELS[d.contributionLevel] ?? 0 }))
     )
-    return { login: v.login, name: v.name, avatarUrl: v.avatarUrl, days, source, fetchedAt: Date.now(), error: null }
+    // The profile can count more than this sign-in is given. If it can't be read
+    // right now, keep what it said last time rather than dropping back.
+    const profile = (await profileDays((query) => this.profilePage(v.login, query), localDate())) ?? (this.data.login === v.login ? this.data.days : [])
+    return { login: v.login, name: v.name, avatarUrl: v.avatarUrl, days: mergeDays(days, profile), source, fetchedAt: Date.now(), error: null }
+  }
+
+  /** The calendar on the public profile page (no token is sent), or null. */
+  private async profilePage(login: string, query: string): Promise<string | null> {
+    try {
+      const res = await net.fetch(`https://github.com/users/${encodeURIComponent(login)}/contributions${query}`, {
+        credentials: 'omit',
+        headers: { 'Accept-Language': 'en', 'User-Agent': 'GitGremlin-desktop-pet' },
+        signal: AbortSignal.timeout(15_000)
+      })
+      return res.ok ? await res.text() : null
+    } catch {
+      return null
+    }
   }
 }
 

@@ -64,7 +64,7 @@ Catbot follows **today's square** on your contribution chart, on GitHub's own *L
 
 ## Feeding
 
-GitGremlin re-reads your chart **every 3 minutes**, when your PC wakes or unlocks, and when you choose **Refresh GitHub now** (tray → Catbot, or the panel).
+GitGremlin re-reads your chart **every minute**, shortly after Syncy sees you push, when you open the panel, when your PC wakes or unlocks, and when you choose **Refresh GitHub now** (tray → Catbot, or the panel).
 
 When today's count goes up, Catbot eats a golden **commit cube**: its head dips, crumbs fly, it says `+N CONTRIBUTIONS`, then hops happily with hearts. If today's square moves up a level, it announces that too.
 
@@ -108,7 +108,7 @@ Tray → **Catbot** also has **Refresh GitHub now** and **Feed (debug)**.
 - **Read-only.** It asks only for `read:user`, and reads only your contribution calendar.
 - **Stored encrypted.** The token is encrypted on your PC with Windows DPAPI (Electron `safeStorage`). It is never written to disk in plain text.
 - **Easy to undo.** **Sign out** in the panel forgets the token. To revoke access completely, remove GitGremlin under GitHub → Settings → Applications → *Authorized OAuth Apps*.
-- **The only network access** in GitGremlin is the GitHub GraphQL API (`viewer.contributionsCollection.contributionCalendar`).
+- **For your chart, Catbot talks only to GitHub:** the GraphQL API (`viewer.contributionsCollection.contributionCalendar`) with your sign-in, and your public profile's calendar (`github.com/users/<you>/contributions`) without it.
 
 > **Forks and your own builds:** sign-in uses GitGremlin's GitHub OAuth App (its client ID in `src/shared/constants.ts` is a public identifier, not a secret). To use your own app, register an OAuth App under GitHub → Settings → Developer settings → OAuth Apps with **Enable Device Flow** ticked and token expiry off. Then set `GITHUB_CLIENT_ID`, or the `GITGREMLIN_GITHUB_CLIENT_ID` environment variable.
 
@@ -136,6 +136,7 @@ The [design reference](../images/catbot-reference.webp) Catbot was drawn from is
 ## Limitations
 
 - GitHub can take a few minutes to show a pushed commit on your chart. Commits you haven't pushed don't count.
+- **Private commits:** Catbot shows what your profile shows. If private work is missing, turn on **Private contributions** in the contribution settings above the chart on your GitHub profile.
 - Only contributions GitHub counts appear on the chart. For example, commits made with an email that isn't linked to your account, or commits that stay in a fork, don't count. See GitHub's [Why are my contributions not showing up on my profile?](https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/why-are-my-contributions-not-showing-up-on-my-profile).
 - Offline, Catbot keeps its last known mood until it can refresh.
 
