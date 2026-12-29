@@ -1,6 +1,17 @@
 {
   "releases": [
     {
+      "version": "0.4.2",
+      "date": "2026-12-29",
+      "title": "Catbot counts all your contributions",
+      "pets": [],
+      "features": [],
+      "fixes": [
+        "Catbot counts everything your GitHub profile does, private organisation work too",
+        "Catbot updates sooner: every minute, and when you open the panel"
+      ]
+    },
+    {
       "version": "0.4.1",
       "date": "2026-12-27",
       "title": "Keep all pets at the bottom",
